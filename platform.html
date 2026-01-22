@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platform • Obour Robotics Club</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="platform">
+  <!-- Neon cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <div class="platform-bg"></div>
+  <!-- Welcome Overlay -->
+  <div class="welcome" id="welcomeScreen">
+    <div class="welcome-card">
+      <img class="welcome-logo" src="logo.jpg" alt="Logo" />
+      <h1 class="welcome-title">Obour Robotics Club</h1>
+      <p class="welcome-sub">
+        Welcome to the Platform. Choose a category to start learning and exploring resources.
+      </p>
+
+      <div class="welcome-actions">
+        <button class="btn" id="welcomeContinue">Continue</button>
+        <button class="btn ghost" id="welcomeSkip">Skip</button>
+      </div>
+
+      <div class="welcome-hint">
+        Loading your workspace...
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="top-brand" href="index.html">
+        <img src="logo.jpg" alt="Logo" />
+        <span>Obour Robotics Club • Platform</span>
+      </a>
+
+      <!-- Category Tabs -->
+      <nav class="top-tabs" id="topTabs">
+        <button class="tab-btn active" data-cat="arduino">Arduino</button>
+        <button class="tab-btn" data-cat="ai">AI</button>
+        <button class="tab-btn" data-cat="mechanical">Mechanical</button>
+        <button class="tab-btn" data-cat="ros">ROS / Control</button>
+        <button class="tab-btn" data-cat="general">General</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="ghost-btn" id="openAdd">Add Content</button>
+        <a class="ghost-btn" href="index.html">Back</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="platform-wrap">
+    <!-- Header -->
+    <section class="platform-head">
+      <div>
+        <h1 id="catTitle">Arduino</h1>
+        <p id="catSubtitle" class="muted">
+          Sensors, actuators, embedded basics.
+        </p>
+      </div>
+
+      <div class="head-pills">
+        <div class="pill">Video & Explanation</div>
+        <div class="pill">Files</div>
+        <div class="pill">Extras</div>
+      </div>
+    </section>
+
+    <!-- Content Layout -->
+    <section class="platform-grid">
+      <!-- Left: Video / Explanation -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Video / Explanation</h2>
+          <div class="panel-tools">
+            <button class="mini-btn" data-open-type="video">Add</button>
+          </div>
+        </div>
+
+        <div class="panel-body" id="videoArea">
+          <!-- filled by JS -->
+          <div class="empty">
+            No video content yet. Add a YouTube/Drive link or explanation text.
+          </div>
+        </div>
+      </section>
+
+      <!-- Middle: Files -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Files</h2>
+          <div class="panel-tools">
+            <button class="mini-btn" data-open-type="file">Add</button>
+          </div>
+        </div>
+
+        <div class="panel-body" id="filesArea">
+          <div class="empty">
+            No files yet. Add PDFs, docs, drive links, or attachments.
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Extras -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Extras</h2>
+          <div class="panel-tools">
+            <button class="mini-btn" data-open-type="extra">Add</button>
+          </div>
+        </div>
+
+        <div class="panel-body" id="extrasArea">
+          <div class="empty">
+            Add anything: notes, announcements, useful links, project steps, etc.
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Add Content Modal -->
+  <div class="modal" id="addModal" aria-hidden="true">
+    <div class="modal-box wide">
+      <h3>Add Content</h3>
+      <p class="muted small">
+        Choose the section, then add title + optional description + link.
+      </p>
+
+      <form id="addForm" class="form">
+        <div class="form-row">
+          <div class="field">
+            <label>Category</label>
+            <select id="mCat">
+              <option value="arduino">Arduino</option>
+              <option value="ai">AI</option>
+              <option value="mechanical">Mechanical</option>
+              <option value="ros">ROS / Control</option>
+              <option value="general">General</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Section</label>
+            <select id="mType">
+              <option value="video">Video / Explanation</option>
+              <option value="file">Files</option>
+              <option value="extra">Extras</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Title</label>
+        <input id="mTitle" type="text" placeholder="e.g., Arduino Basics - Lesson 1" required />
+
+        <label>Description (optional)</label>
+        <textarea id="mDesc" rows="3" placeholder="Short description..."></textarea>
+
+        <label>Link (optional)</label>
+        <input id="mLink" type="url" placeholder="https://..." />
+
+        <div class="form-actions">
+          <button class="btn" type="submit">Save</button>
+          <button class="btn ghost" type="button" id="closeAdd">Cancel</button>
+          <button class="btn danger" type="button" id="clearCat">Clear Category</button>
+        </div>
+
+        <div class="muted small" id="addMsg"></div>
+      </form>
+
+      <button class="modal-close" id="closeAddX" aria-label="Close">✕</button>
+    </div>
+  </div>
+
+  <script src="platform.js"></script>
+</body>
+</html>
